@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+    <script>
+        function convertTemperature() {
+            var temp = parseFloat(document.getElementById("temp").value);
+            var type = document.getElementById("conversionType").value;
+            var result;
+            if (type === "CtoF") {
+                result = (temp * 9/5) + 32;
+                document.getElementById("result").innerText = temp + "°C = " + result.toFixed(2) + "°F";
+            } else {
+                result = (temp - 32) * 5/9;
+                document.getElementById("result").innerText = temp + "°F = " + result.toFixed(2) + "°C";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Temperature Converter</h2>
+    <input type="number" id="temp" placeholder="Enter temperature">
+    <select id="conversionType">
+        <option value="CtoF">Celsius to Fahrenheit</option>
+        <option value="FtoC">Fahrenheit to Celsius</option>
+    </select>
+    <button onclick="convertTemperature()">Convert</button>
+    <p id="result"></p>
+</body>
+</html>
